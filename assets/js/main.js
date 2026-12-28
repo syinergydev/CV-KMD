@@ -1,0 +1,14 @@
+const $=(s,e=document)=>e.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.documentElement.classList.add('js');
+const nav=$('.nav'),burger=$('.burger'),sc=()=>nav.classList.toggle('solid',scrollY>20);addEventListener('scroll',sc,{passive:true});sc();
+burger.onclick=()=>burger.setAttribute('aria-expanded',nav.classList.toggle('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))));$$('.reveal').forEach(e=>io.observe(e));
+const sl=$$('.slide');let i=0;if(sl.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},5000);
+const box=$('.box'),bi=$('img',box);let list=[],n=0;
+const show=k=>{n=(k+list.length)%list.length;bi.src=$('img',list[n]).src;bi.alt=list[n].dataset.cap;$('p',box).textContent=list[n].dataset.cap};
+$$('.zoom').forEach(b=>b.onclick=()=>{list=$$('.zoom').filter(x=>!x.closest('[hidden]'));show(list.indexOf(b));box.showModal()});
+$('.x',box).onclick=()=>box.close();box.onclick=e=>e.target===box&&box.close();
+addEventListener('keydown',e=>{if(box.open){if(e.key==='ArrowRight')show(n+1);if(e.key==='ArrowLeft')show(n-1)}});
+let x0;bi.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});bi.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(n+(d<0?1:-1))});
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('figure').forEach(f=>f.hidden=c.dataset.f!=='Semua'&&f.dataset.c!==c.dataset.f)});
+const f=$('#form');if(f)f.onsubmit=e=>{e.preventDefault();const t=[...new FormData(f)].filter(a=>a[1]).map(a=>a[0]+': '+a[1]).join('\n');window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent('Halo CV KMD, saya ingin meminta penawaran.\n'+t),'_blank','noopener')};

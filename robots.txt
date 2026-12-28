@@ -1,0 +1,3 @@
+# Konsep: blokir indeks. Ubah setelah disetujui.
+User-agent: *
+Disallow: /
